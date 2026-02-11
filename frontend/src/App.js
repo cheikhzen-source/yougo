@@ -12,6 +12,7 @@ import PassengerDashboard from '@/pages/PassengerDashboard';
 import DriverDashboard from '@/pages/DriverDashboard';
 import RideTracking from '@/pages/RideTracking';
 import RatingPage from '@/pages/RatingPage';
+import CommissionsPage from '@/pages/CommissionsPage';
 
 // Protected Route Component
 const ProtectedRoute = ({ children, requiredType }) => {
