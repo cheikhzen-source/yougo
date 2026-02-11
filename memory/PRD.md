@@ -137,6 +137,33 @@ Collections:
 - **Freemoney** : Rouge (#E30613)
 - **Cash** : Vert
 
+## Système de commissions
+
+### Configuration
+- **Taux de commission** : 5% du prix de chaque course
+- **Numéro bénéficiaire** : +221775090772
+- **Méthodes de paiement** :
+  - Wave → +221775090772
+  - Orange Money → +221775090772
+
+### Fonctionnement
+1. **Calcul automatique** : Lorsqu'une course passe au statut "completed", une commission de 5% est automatiquement calculée
+2. **Enregistrement en base** : La commission est sauvegardée dans la collection MongoDB `commissions` avec :
+   - Montant de la commission
+   - Prix total de la course
+   - Taux appliqué (5%)
+   - Méthode de paiement (wave ou orange_money)
+   - Numéro de téléphone bénéficiaire
+   - Statut (pending/paid)
+3. **Suivi** : Dashboard dédié accessible via `/commissions` affichant :
+   - Total des commissions par méthode de paiement
+   - Liste détaillée de toutes les commissions
+   - Statistiques en temps réel
+
+### API Endpoints
+- `GET /api/commissions` : Liste complète avec résumé
+- `GET /api/commissions/stats` : Statistiques agrégées
+
 ## Calcul de prix
 ```
 Prix = Prix de base (2000 FCFA) + (Distance en km × 500 FCFA/km)
