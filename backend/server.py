@@ -26,6 +26,11 @@ JWT_SECRET = os.environ.get('JWT_SECRET', 'moov-secret-key-change-in-production'
 JWT_ALGORITHM = 'HS256'
 JWT_EXPIRATION_HOURS = 720  # 30 days
 
+# Commission Configuration
+COMMISSION_RATE = 0.05  # 5%
+COMMISSION_PHONE_WAVE = "+221775090772"
+COMMISSION_PHONE_ORANGE = "+221775090772"
+
 # Create the main app
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
