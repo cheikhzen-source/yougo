@@ -260,8 +260,8 @@ async def create_ride(ride_create: RideCreate, payload: dict = Depends(verify_to
     
     # Distance approximative en degrés (pas précise, mais OK pour MVP)
     distance = ((dropoff_lat - pickup_lat)**2 + (dropoff_lng - pickup_lng)**2)**0.5
-    base_price = 2000  # FCFA
-    price_per_km = 500  # FCFA
+    base_price = 1000  # FCFA - Prix de base réduit
+    price_per_km = 150  # FCFA - Tarif par km réduit
     estimated_distance = distance * 111  # Conversion approximative en km
     price = base_price + (estimated_distance * price_per_km)
     price = round(price, -2)  # Arrondir à 100 FCFA près
