@@ -128,6 +128,16 @@ const AppContent = () => {
           }
         />
 
+        {/* Commissions Page (Admin/All users) */}
+        <Route
+          path="/commissions"
+          element={
+            <ProtectedRoute>
+              <CommissionsPage />
+            </ProtectedRoute>
+          }
+        />
+
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
