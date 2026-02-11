@@ -1,0 +1,112 @@
+{
+  "brand_identity": {
+    "name": "MOOv",
+    "mission": "The heartbeat of African mobility. Fast, safe, and always moving.",
+    "tone": "Energetic, Reliable, Local, Direct",
+    "archetype": "The Performance Pro (Driver) + Vibrant Play (Passenger)"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["600", "700", "800"],
+      "usage": "Use for all major headings, price displays, and brand moments."
+    },
+    "body": {
+      "font_family": "Inter, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Use for general UI text, inputs, and descriptions."
+    },
+    "mono": {
+      "font_family": "JetBrains Mono, monospace",
+      "usage": "Use for OTP codes, license plates, and transaction IDs."
+    }
+  },
+  "colors": {
+    "primary": {
+      "name": "Electric Amber",
+      "hex": "#FFC107",
+      "tailwind": "bg-amber-400",
+      "usage": "Primary CTAs, Active States, Brand Highlights"
+    },
+    "secondary": {
+      "name": "Deep Asphalt",
+      "hex": "#1A1A1A",
+      "tailwind": "bg-neutral-900",
+      "usage": "Headings, Driver Interface Backgrounds, Primary Text"
+    },
+    "accent": {
+      "name": "Signal Green",
+      "hex": "#00C853",
+      "tailwind": "bg-green-600",
+      "usage": "Success states, 'Ride Accepted', Money received"
+    },
+    "background": {
+      "light": "#FFFFFF",
+      "dark": "#0F0F0F",
+      "map_overlay": "rgba(255, 255, 255, 0.95)"
+    },
+    "payment_brands": {
+      "wave": "#1DC4FF",
+      "orange_money": "#FF7900",
+      "freemoney": "#E30613"
+    }
+  },
+  "visual_enhancers": {
+    "radius": "rounded-xl",
+    "shadows": {
+      "floating": "0 8px 30px rgba(0,0,0,0.12)",
+      "card": "0 2px 10px rgba(0,0,0,0.05)"
+    },
+    "gradients": {
+      "driver_overlay": "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%)"
+    }
+  },
+  "layout_strategies": {
+    "mobile_first": true,
+    "bottom_sheet": "Use a persistent bottom sheet (drawer) for ride details, keeping the map visible at the top.",
+    "floating_controls": "Place 'Back' and 'Menu' buttons as floating circles on top of the map.",
+    "driver_mode": "High contrast, large touch targets (min 48px), dark mode default for night driving."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-neutral-900 text-white hover:bg-neutral-800 rounded-full h-12 font-bold shadow-lg",
+      "secondary": "bg-amber-400 text-neutral-900 hover:bg-amber-500 rounded-full h-12 font-bold",
+      "ghost": "bg-transparent text-neutral-900 hover:bg-neutral-100"
+    },
+    "inputs": {
+      "search": "h-14 bg-white shadow-md border-0 rounded-xl text-lg pl-12 placeholder:text-neutral-400",
+      "standard": "h-12 bg-neutral-50 border border-neutral-200 rounded-lg focus:ring-2 focus:ring-amber-400"
+    },
+    "cards": {
+      "ride_option": "border border-neutral-100 bg-white p-4 rounded-xl hover:border-amber-400 transition-all cursor-pointer flex items-center justify-between"
+    }
+  },
+  "map_styling": {
+    "library": "react-leaflet",
+    "tiles": "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+    "attribution": "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors &copy; <a href='https://carto.com/attributions'>CARTO</a>",
+    "custom_css": ".leaflet-container { height: 100%; width: 100%; z-index: 0; } .leaflet-bottom { bottom: 120px !important; } /* Move attribution up to avoid bottom sheet */"
+  },
+  "image_urls": {
+    "hero_bg": "https://images.unsplash.com/photo-1769556136989-4c3d360ccdc9?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "driver_profile": "https://images.unsplash.com/photo-1593680351534-b1ec1fecdcc4?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "passenger_context": "https://images.unsplash.com/photo-1560957123-81d48b38ab49?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "map_marker_car": "Use a custom SVG icon for the car marker (yellow taxi icon).",
+    "map_marker_pin": "Use a custom SVG icon for the destination pin (black pin)."
+  },
+  "instructions_to_main_agent": [
+    "IMPLEMENTATION: Use 'react-leaflet' for the map. Ensure the map container takes up the full screen height behind the UI.",
+    "MOCK DATA: Create a robust mock for the 'Real-time Tracking'. Use `setInterval` to move the car marker along a predefined set of coordinates.",
+    "PAYMENTS: Create distinct, colorful buttons for Wave (Blue), Orange Money (Orange), and Freemoney (Red). Do not use external images for these logos if not available; use styled text/CSS shapes.",
+    "AUTH: Simulate Phone OTP. Any 4-digit code should work for the MVP.",
+    "ROUTING: Since we don't have a real routing engine key, draw a straight Polyline between pickup and dropoff, or mock a few waypoints for visual effect.",
+    "DRIVER UI: The Driver Dashboard should be distinct from the Passenger UI. Use a 'Go Online' toggle at the top.",
+    "TESTING: Add 'data-testid' to all interactive elements (buttons, inputs, map markers)."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for the primary background. Keep it clean.",
+    "Ensure touch targets are at least 44x44px for mobile accessibility.",
+    "Use 'sonner' for all toast notifications (Ride booked, Driver arrived).",
+    "Avoid 'Lorem Ipsum'. Use realistic French copy (e.g., 'Où allez-vous ?', 'Chauffeur en route')."
+  ]
+}
