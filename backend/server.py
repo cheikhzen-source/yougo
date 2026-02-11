@@ -112,6 +112,18 @@ class RatingCreate(BaseModel):
 class DriverStatusUpdate(BaseModel):
     status: Literal["online", "offline"]
 
+class Commission(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    ride_id: str
+    amount: float
+    commission_rate: float
+    total_ride_price: float
+    payment_method: Literal["wave", "orange_money"]
+    recipient_phone: str
+    status: Literal["pending", "paid"] = "pending"
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
 # ============ AUTH HELPERS ============
 
 def create_token(user_id: str, user_type: str) -> str:
