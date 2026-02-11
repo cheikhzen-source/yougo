@@ -479,6 +479,57 @@ async def estimate_price(pickup_location: dict, dropoff_location: dict):
         "currency": "FCFA"
     }
 
+# ============ COMMISSION ROUTES ============
+
+@api_router.get("/commissions")
+async def get_all_commissions(payload: dict = Depends(verify_token)):
+    """Récupère toutes les commissions (pour admin)."""
+    commissions = await db.commissions.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    
+    # Calculer les totaux
+    total_wave = sum(c["amount"] for c in commissions if c["payment_method"] == "wave")
+    total_orange = sum(c["amount"] for c in commissions if c["payment_method"] == "orange_money")
+    total_pending = sum(c["amount"] for c in commissions if c["status"] == "pending")
+    
+    return {
+        "commissions": commissions,
+        "summary": {
+            "total_commissions": len(commissions),
+            "total_wave": round(total_wave, 2),
+            "total_orange_money": round(total_orange, 2),
+            "total_all": round(total_wave + total_orange, 2),
+            "total_pending": round(total_pending, 2),
+            "commission_rate": COMMISSION_RATE * 100,
+            "recipient_phone_wave": COMMISSION_PHONE_WAVE,
+            "recipient_phone_orange": COMMISSION_PHONE_ORANGE
+        }
+    }
+
+@api_router.get("/commissions/stats")
+async def get_commission_stats(payload: dict = Depends(verify_token)):
+    """Statistiques des commissions."""
+    commissions = await db.commissions.find({}, {"_id": 0}).to_list(10000)
+    
+    total_amount = sum(c["amount"] for c in commissions)
+    total_wave = sum(c["amount"] for c in commissions if c["payment_method"] == "wave")
+    total_orange = sum(c["amount"] for c in commissions if c["payment_method"] == "orange_money")
+    pending_count = len([c for c in commissions if c["status"] == "pending"])
+    
+    return {
+        "total_commissions_earned": round(total_amount, 2),
+        "by_payment_method": {
+            "wave": round(total_wave, 2),
+            "orange_money": round(total_orange, 2)
+        },
+        "pending_payouts": pending_count,
+        "commission_rate_percent": COMMISSION_RATE * 100,
+        "recipient_phones": {
+            "wave": COMMISSION_PHONE_WAVE,
+            "orange_money": COMMISSION_PHONE_ORANGE
+        },
+        "currency": "FCFA"
+    }
+
 # ============ ROOT & HEALTH ============
 
 @api_router.get("/")
