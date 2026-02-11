@@ -164,11 +164,20 @@ Collections:
 - `GET /api/commissions` : Liste complète avec résumé
 - `GET /api/commissions/stats` : Statistiques agrégées
 
-## Calcul de prix
+## Calcul de prix (Tarifs ajustés)
 ```
-Prix = Prix de base (2000 FCFA) + (Distance en km × 500 FCFA/km)
+Prix = Prix de base (1000 FCFA) + (Distance en km × 150 FCFA/km)
 Arrondi à la centaine de FCFA près
 ```
+
+**Exemples avec nouveaux tarifs :**
+- Course de 2 km = 1000 + (2 × 150) = 1300 FCFA
+- Course de 5 km = 1000 + (5 × 150) = 1750 FCFA
+- Course de 10 km = 1000 + (10 × 150) = 2500 FCFA
+
+**Commission (5%) :**
+- Course de 5 km (1750 FCFA) → Commission : 88 FCFA | Chauffeur reçoit : 1662 FCFA
+- Course de 10 km (2500 FCFA) → Commission : 125 FCFA | Chauffeur reçoit : 2375 FCFA
 
 ## Simulation pour MVP
 1. **OTP** : Code fixe "1234" pour tous les numéros
