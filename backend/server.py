@@ -376,6 +376,27 @@ async def update_ride(ride_id: str, ride_update: RideUpdate, payload: dict = Dep
                 await db.users.update_one({"id": ride["driver_id"]}, {"$inc": {"total_rides": 1}})
                 # Remettre le chauffeur en ligne
                 await db.users.update_one({"id": ride["driver_id"]}, {"$set": {"driver_status": "online"}})
+            
+            # Calculer et enregistrer la commission
+            commission_amount = ride["price"] * COMMISSION_RATE
+            
+            # Déterminer le numéro de commission selon la méthode de paiement
+            recipient_phone = COMMISSION_PHONE_WAVE if ride["payment_method"] == "wave" else COMMISSION_PHONE_ORANGE
+            payment_method_commission = "wave" if ride["payment_method"] == "wave" else "orange_money"
+            
+            commission = Commission(
+                ride_id=ride_id,
+                amount=commission_amount,
+                commission_rate=COMMISSION_RATE,
+                total_ride_price=ride["price"],
+                payment_method=payment_method_commission,
+                recipient_phone=recipient_phone,
+                status="pending"
+            )
+            
+            commission_dict = commission.model_dump()
+            commission_dict['created_at'] = commission_dict['created_at'].isoformat()
+            await db.commissions.insert_one(commission_dict)
     
     if ride_update.current_location:
         update_data["current_location"] = ride_update.current_location
