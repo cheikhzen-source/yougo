@@ -466,8 +466,8 @@ async def estimate_price(pickup_location: dict, dropoff_location: dict):
     dropoff_lng = dropoff_location.get("lng", 0)
     
     distance = ((dropoff_lat - pickup_lat)**2 + (dropoff_lng - pickup_lng)**2)**0.5
-    base_price = 2000
-    price_per_km = 500
+    base_price = 1000  # FCFA - Prix de base réduit
+    price_per_km = 150  # FCFA - Tarif par km réduit
     estimated_distance = distance * 111
     price = base_price + (estimated_distance * price_per_km)
     price = round(price, -2)
